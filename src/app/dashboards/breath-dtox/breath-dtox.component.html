@@ -112,7 +112,7 @@
               {{ breath.city || '-' }}
             </td>
             <td>
-              <i class="bi bi-calendar-event me-1 text-muted"></i>{{ breath.created | date: "mediumDate" }}
+              <i class="bi bi-calendar-event me-1 text-muted"></i>{{ breath.created | date: "mediumDate" : "UTC" }}
             </td>
             <td class="text-center">
               <span class="status-badge" [ngClass]="breath.isActive ? 'status-paid' : 'status-failed'">

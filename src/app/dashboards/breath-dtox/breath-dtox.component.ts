@@ -91,7 +91,7 @@ export class BreathDtoxComponent implements OnInit {
           student.email,
           student.phoneNumber,
           student.city,
-          student.created ? new Date(student.created).toLocaleDateString() : "",
+          student.created ? new Date(student.created).toLocaleDateString(undefined, { timeZone: "UTC" }) : "",
           student.isActive,
         ]);
       });
