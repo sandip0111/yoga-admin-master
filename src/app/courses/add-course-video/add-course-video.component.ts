@@ -53,6 +53,10 @@ export class AddCourseVideoComponent implements OnInit {
         value: "November, 2026",
         label: "November, 2026",
       },
+      {
+        value: "December, 2026",
+        label: "December, 2026",
+      }
     ];
     return months;
   }

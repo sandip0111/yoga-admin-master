@@ -149,7 +149,12 @@ export class ShowAllVideosComponent implements OnInit {
           this.isLoading = false;
           if (res.status === 'ok') {
             alert(res.msg || "Video deleted successfully");
-            this.loadAllData();
+            // Remove locally instead of reloading, so page, filters and scroll position are kept
+            this.allVideos = this.allVideos.filter((v) => v !== video);
+            const currentPage = this.p;
+            this.applyFilters();
+            const lastPage = Math.max(1, Math.ceil(this.filteredVideos.length / 10));
+            this.p = Math.min(currentPage, lastPage);
           } else {
             alert(res.msg || "Failed to delete video");
           }
