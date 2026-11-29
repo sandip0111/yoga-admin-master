@@ -19,6 +19,9 @@ export class ShowAllVideosComponent implements OnInit {
   selectedCourseId: string = "";
   searchQuery: string = "";
 
+  // Sort properties
+  isSortDescending: boolean = true;
+
   // Pagination property
   p: number = 1;
 
@@ -77,12 +80,8 @@ export class ShowAllVideosComponent implements OnInit {
           next: (results: any[]) => {
             // Flatten video lists from all courses
             this.allVideos = results.reduce((acc, val) => acc.concat(val), []);
-            // Sort videos by creation date descending (newest first)
-            this.allVideos.sort((a, b) => {
-              const timeA = a.created ? new Date(a.created).getTime() : 0;
-              const timeB = b.created ? new Date(b.created).getTime() : 0;
-              return timeB - timeA;
-            });
+            // Sort videos descending by sort number (highest first)
+            this.sortAllVideos();
             this.applyFilters();
             this.isLoading = false;
           },
@@ -97,6 +96,46 @@ export class ShowAllVideosComponent implements OnInit {
         this.isLoading = false;
       },
     });
+  }
+
+  sortAllVideos(): void {
+    this.allVideos.sort((a, b) => {
+      const sortValA = a.sortBy !== undefined && a.sortBy !== null && a.sortBy !== '' ? a.sortBy : a.order;
+      const sortValB = b.sortBy !== undefined && b.sortBy !== null && b.sortBy !== '' ? b.sortBy : b.order;
+
+      const numA = (sortValA !== undefined && sortValA !== null && sortValA !== '' && !isNaN(Number(sortValA)))
+        ? Number(sortValA)
+        : null;
+      const numB = (sortValB !== undefined && sortValB !== null && sortValB !== '' && !isNaN(Number(sortValB)))
+        ? Number(sortValB)
+        : null;
+
+      if (numA !== null && numB !== null) {
+        if (numA !== numB) {
+          return this.isSortDescending ? numB - numA : numA - numB;
+        }
+      } else if (numA !== null && numB === null) {
+        return -1;
+      } else if (numA === null && numB !== null) {
+        return 1;
+      } else if (sortValA && sortValB) {
+        const strComp = String(sortValA).localeCompare(String(sortValB), undefined, { numeric: true });
+        if (strComp !== 0) {
+          return this.isSortDescending ? -strComp : strComp;
+        }
+      }
+
+      // Fallback: created date descending
+      const timeA = a.created ? new Date(a.created).getTime() : 0;
+      const timeB = b.created ? new Date(b.created).getTime() : 0;
+      return timeB - timeA;
+    });
+  }
+
+  toggleSortOrder(): void {
+    this.isSortDescending = !this.isSortDescending;
+    this.sortAllVideos();
+    this.applyFilters();
   }
 
   applyFilters(): void {
