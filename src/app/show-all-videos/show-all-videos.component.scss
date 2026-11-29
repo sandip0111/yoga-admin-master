@@ -139,3 +139,14 @@
     }
   }
 }
+
+
+/* Clean styling for sort number inputs */
+input[type="number"].sort-number-input::-webkit-inner-spin-button,
+input[type="number"].sort-number-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"].sort-number-input {
+  -moz-appearance: textfield;
+}

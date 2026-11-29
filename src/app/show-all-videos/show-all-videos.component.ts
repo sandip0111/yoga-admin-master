@@ -57,6 +57,7 @@ export class ShowAllVideosComponent implements OnInit {
                     created: createdDate,
                     courseName: course.coursetitle,
                     courseId: course._id,
+                    lastSavedSortBy: vid.sortBy,
                   };
                 });
               }
@@ -136,6 +137,57 @@ export class ShowAllVideosComponent implements OnInit {
     this.isSortDescending = !this.isSortDescending;
     this.sortAllVideos();
     this.applyFilters();
+  }
+
+  updateSortNumber(vid: any): void {
+    if (vid.isUpdatingSort) return;
+
+    // Avoid redundant update if unchanged
+    if (vid.lastSavedSortBy !== undefined && String(vid.lastSavedSortBy) === String(vid.sortBy ?? '')) {
+      return;
+    }
+
+    const videoId = vid._id || vid.id || vid.updateId;
+    if (!videoId) {
+      alert("Video ID not found.");
+      return;
+    }
+
+    vid.isUpdatingSort = true;
+    vid.sortSaved = false;
+
+    const sortValue = (vid.sortBy !== undefined && vid.sortBy !== null && vid.sortBy !== '')
+      ? String(vid.sortBy).trim()
+      : '';
+
+    const payload = {
+      _id: videoId,
+      sortBy: sortValue,
+    };
+
+    this.service.createVideo(payload).subscribe({
+      next: (res: any) => {
+        vid.isUpdatingSort = false;
+        if (res && res.status === 'ok') {
+          vid.sortBy = sortValue;
+          vid.lastSavedSortBy = sortValue;
+          vid.sortSaved = true;
+
+          setTimeout(() => {
+            vid.sortSaved = false;
+            this.sortAllVideos();
+            this.applyFilters();
+          }, 800);
+        } else {
+          alert(res?.msg || "Failed to update sort number");
+        }
+      },
+      error: (err) => {
+        vid.isUpdatingSort = false;
+        console.error("Error updating sort number:", err);
+        alert("Failed to update sort number. Please try again.");
+      },
+    });
   }
 
   applyFilters(): void {

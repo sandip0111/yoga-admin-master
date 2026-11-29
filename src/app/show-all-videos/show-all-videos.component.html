@@ -71,10 +71,29 @@
                 {{ vid.month || '—' }}
               </span>
             </td>
-            <td class="px-5 py-4 text-center">
-              <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 min-w-[28px]">
-                {{ (vid.sortBy !== undefined && vid.sortBy !== null && vid.sortBy !== '') ? vid.sortBy : (vid.order !== undefined && vid.order !== null && vid.order !== '' ? vid.order : '—') }}
-              </span>
+            <td class="px-5 py-3 text-center">
+              <div class="inline-flex items-center justify-center gap-1.5">
+                <input
+                  type="number"
+                  [(ngModel)]="vid.sortBy"
+                  (change)="updateSortNumber(vid)"
+                  (keydown.enter)="updateSortNumber(vid)"
+                  class="sort-number-input w-16 px-2.5 py-1 text-center text-xs font-bold rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500 shadow-sm transition hover:border-slate-300"
+                  placeholder="0"
+                />
+                <button
+                  type="button"
+                  (click)="updateSortNumber(vid)"
+                  [disabled]="vid.isUpdatingSort"
+                  [title]="vid.sortSaved ? 'Saved!' : 'Save sort number'"
+                  class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-xs font-bold transition-all shadow-sm flex-shrink-0"
+                  [ngClass]="vid.sortSaved ? 'bg-emerald-500 text-white' : 'bg-orange-500 hover:bg-orange-600 text-white active:scale-95 disabled:opacity-50'"
+                >
+                  <i *ngIf="!vid.isUpdatingSort && !vid.sortSaved" class="bi bi-check-lg text-sm"></i>
+                  <i *ngIf="!vid.isUpdatingSort && vid.sortSaved" class="bi bi-check2-circle text-sm"></i>
+                  <span *ngIf="vid.isUpdatingSort" class="inline-block w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                </button>
+              </div>
             </td>
             <td class="px-5 py-4 text-center text-slate-500 text-xs">
               {{ (vid.created || vid.createdAt) ? ((vid.created || vid.createdAt) | date:'dd/MM/yyyy') : '—' }}
