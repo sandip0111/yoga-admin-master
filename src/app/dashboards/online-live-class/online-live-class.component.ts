@@ -32,21 +32,18 @@ export class OnlineLiveClassComponent implements OnInit {
   }>();
   monthOption = [
     "All Month Data",
-    "October",
-    "November",
-    "December",
-    "January, 2026",
-    "February, 2026",
-    "March, 2026",
-    "April, 2026",
-    "May, 2026",
-    "June, 2026",
-    "July, 2026",
-    "August, 2026",
-    "September, 2026",
-    "October, 2026",
-    "November, 2026",
     "December, 2026",
+    "November, 2026",
+    "October, 2026",
+    "September, 2026",
+    "August, 2026",
+    "July, 2026",
+    "June, 2026",
+    "May, 2026",
+    "April, 2026",
+    "March, 2026",
+    "February, 2026",
+    "January, 2026"
   ];
   constructor(
     private service: ServiceService,
