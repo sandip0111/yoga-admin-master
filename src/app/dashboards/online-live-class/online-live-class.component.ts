@@ -32,6 +32,7 @@ export class OnlineLiveClassComponent implements OnInit {
   }>();
   monthOption = [
     "All Month Data",
+    "January, 2027",
     "December, 2026",
     "November, 2026",
     "October, 2026",
@@ -44,7 +45,6 @@ export class OnlineLiveClassComponent implements OnInit {
     "March, 2026",
     "February, 2026",
     "January, 2026"
-    "January, 2027",
   ];
   constructor(
     private service: ServiceService,
