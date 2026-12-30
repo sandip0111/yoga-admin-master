@@ -47,6 +47,7 @@ export class OnlineLiveClassComponent implements OnInit {
     "October, 2026",
     "November, 2026",
     "December, 2026",
+    "January, 2027",
   ];
   constructor(
     private service: ServiceService,
