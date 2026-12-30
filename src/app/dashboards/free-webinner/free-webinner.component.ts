@@ -25,6 +25,7 @@ export class FreeWebinnerComponent implements OnInit {
     "June, 2026",
     "August, 2026",
     "September, 2026",
+    "December, 2026",
   ];
 
   @Output() downloadCsv = new EventEmitter<{
