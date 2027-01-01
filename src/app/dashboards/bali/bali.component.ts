@@ -29,7 +29,9 @@ export class BaliComponent implements OnInit {
   monthOption = ["All Month Data", "July, 2027", "August, 2027"];
   roomTypeOption = [
     { label: "All Rooms", value: "" },
+    { label: "Shared room", value: "Shared room" },
     { label: "Private room", value: "Private room" },
+    { label: "30% deposit – Shared", value: "Reserve your shared room with a 30% deposit" },
     { label: "30% deposit – Private", value: "Reserve your private room with a 30% deposit" },
   ];
 
